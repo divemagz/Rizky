@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizky Nuriman | Educational Graphic Designer & Visual Strategist</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#090d16',
+                        cardBg: '#111827',
+                        cardHover: '#1f293d',
+                        goldPrimary: '#d4af37',
+                        goldLight: '#f3e5ab',
+                        goldDark: '#aa820a',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        outfit: ['"Outfit"', 'sans-serif'],
+                        heading: ['"Space Grotesk"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom scrollbar and glassmorphism styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a344a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+        .font-serif-italic {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .glass-card {
+            background: rgba(26, 35, 54, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(212, 175, 55, 0.15);
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fff2b2 0%, #d4af37 50%, #aa820a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: 200%;
+            animation: marquee 25s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased selection:bg-goldPrimary selection:text-darkBg">
+
+    <!-- Toast Notification (Custom Modal replacement for alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel px-6 py-3 rounded-xl border border-goldPrimary/40 shadow-2xl flex items-center space-x-3">
+            <i class="fa-solid fa-circle-check text-goldPrimary text-xl"></i>
+            <div>
+                <h4 id="toast-title" class="font-bold text-sm text-white">Sukses!</h4>
+                <p id="toast-msg" class="text-xs text-gray-300">Item berhasil diproses.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-panel border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldPrimary to-goldDark flex items-center justify-center text-darkBg font-outfit font-extrabold text-xl shadow-lg group-hover:scale-105 transition-transform">
+                    RN
+                </div>
+                <div>
+                    <span class="font-outfit font-bold text-sm tracking-wider text-white block">Rizky Nuriman</span>
+                    <span class="text-[10px] text-goldPrimary uppercase tracking-widest block font-semibold">Branding - Ads - Social Media</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#hero" class="hover:text-goldPrimary transition-colors">Beranda</a>
+                <a href="#achievement" class="hover:text-goldPrimary transition-colors">Achievement</a>
+                <a href="#clients" class="hover:text-goldPrimary transition-colors">Client</a>
+                <a href="#portfolio" class="hover:text-goldPrimary transition-colors">Creative Work’s</a>
+                <a href="#store" class="hover:text-goldPrimary transition-colors">Toko Mini</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gold-gradient text-darkBg font-semibold text-sm hover:opacity-90 transition-all shadow-lg shadow-goldPrimary/20 flex items-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Konsultasi Proyek</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-goldPrimary text-2xl focus:outline-none p-2">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-white/10 px-6 py-6 space-y-4">
+            <a href="#hero" class="block text-base font-medium hover:text-goldPrimary transition-colors">Beranda</a>
+            <a href="#achievement" class="block text-base font-medium hover:text-goldPrimary transition-colors">Achievement</a>
+            <a href="#clients" class="block text-base font-medium hover:text-goldPrimary transition-colors">Client</a>
+            <a href="#portfolio" class="block text-base font-medium hover:text-goldPrimary transition-colors">Creative Work’s</a>
+            <a href="#store" class="block text-base font-medium hover:text-goldPrimary transition-colors">Toko Mini</a>
+            <div class="pt-4 border-t border-white/10">
+                <a href="#contact" class="w-full py-3 rounded-xl bg-gold-gradient text-darkBg font-bold text-sm block text-center shadow-lg">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> Konsultasi Proyek
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION (Desktop: 70% Title & 30% Photo) -->
+    <section id="hero" class="pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden relative">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-goldPrimary/5 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Mobile: Stacked, Desktop: 70% / 30% grid -->
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
+                
+                <!-- 70% Title & Value Proposition -->
+                <div class="w-full lg:w-[70%] space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-goldPrimary/10 border border-goldPrimary/30 text-goldPrimary text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-graduation-cap text-xs"></i>
+                        <span>Content Creative-Branding</span>
+                    </div>
+
+                    <h1 class="font-serif-italic text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.15]">
+                        Bangun Pendekatan Kreatif Untuk <span class="text-gold-gradient">Lebih Mudah Membangun Kepercayaan Publik</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Membantu Lembaga membangun Social Capital mereka dengan pendekatan Creative Strategic
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold-gradient text-darkBg font-outfit font-bold text-base hover:opacity-95 transition-all shadow-xl shadow-goldPrimary/25 flex items-center justify-center space-x-3">
+                            <span>Jelajahi Portofolio</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </a>
+                        <a href="#store" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-white font-outfit font-semibold text-base hover:border-goldPrimary/50 transition-all flex items-center justify-center space-x-3">
+                            <i class="fa-solid fa-store text-goldPrimary"></i>
+                            <span>Toko Mini</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 30% Professional Designer Photo with Luxury Frame -->
+                <div class="w-full lg:w-[30%] flex justify-center">
+                    <div class="relative group">
+                        <!-- Decorative glow & gold frame -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-goldPrimary via-goldLight to-goldDark rounded-3xl blur-md opacity-50 group-hover:opacity-80 transition duration-500"></div>
+                        
+                        <div class="relative w-72 sm:w-80 lg:w-full max-w-[320px] rounded-2xl overflow-hidden glass-panel p-2 shadow-2xl">
+                            <!-- High quality professional portrait placeholder representative of designer -->
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Rizky Nuriman - Content Creative & Branding" 
+                                 class="w-full h-96 object-cover rounded-xl filter contrast-105 group-hover:scale-105 transition duration-500">
+                            
+                            <!-- Floating Badge on Photo -->
+                            <div class="absolute bottom-6 left-6 right-6 glass-panel p-4 rounded-xl border border-white/20 shadow-xl backdrop-blur-md">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-full bg-goldPrimary/20 flex items-center justify-center text-goldPrimary text-lg">
+                                        <i class="fa-solid fa-award"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-outfit font-bold text-sm text-white">Rizky Nuriman</h4>
+                                        <p class="text-xs text-goldLight">Content Creative & Branding</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. DAFTAR CLIENT (Logo Marquee / Infinite Scroll with Images) -->
+    <section id="clients" class="py-14 bg-gradient-to-b from-darkBg via-[#0d1322] to-darkBg border-y border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
+            <p class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Client</p>
+        </div>
+
+        <div class="relative w-full overflow-hidden">
+            <!-- Fade gradients on left & right -->
+            <div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-darkBg to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-darkBg to-transparent z-10 pointer-events-none"></div>
+
+            <div class="animate-marquee flex items-center space-x-12 py-2">
+                <!-- Client Logo Item 1 -->
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Universitas+Airlangga" alt="Universitas Airlangga" class="h-8 object-contain">
+                </div>
+                <!-- Client Logo Item 2 -->
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=SMA+Unggul+Del" alt="SMA Unggul Del" class="h-8 object-contain">
+                </div>
+                <!-- Client Logo Item 3 -->
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Gramedia+Edu" alt="Gramedia Edu" class="h-8 object-contain">
+                </div>
+                <!-- Client Logo Item 4 -->
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Ruang+Guru" alt="Ruang Guru Partner" class="h-8 object-contain">
+                </div>
+                <!-- Client Logo Item 5 -->
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Tazakka+Pesantren" alt="Pesantren Modern Tazakka" class="h-8 object-contain">
+                </div>
+                <!-- Client Logo Item 6 -->
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Edutech+Nusantara" alt="Edutech Nusantara" class="h-8 object-contain">
+                </div>
+
+                <!-- Duplicate for Infinite Loop -->
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Universitas+Airlangga" alt="Universitas Airlangga" class="h-8 object-contain">
+                </div>
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=SMA+Unggul+Del" alt="SMA Unggul Del" class="h-8 object-contain">
+                </div>
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Gramedia+Edu" alt="Gramedia Edu" class="h-8 object-contain">
+                </div>
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Ruang+Guru" alt="Ruang Guru Partner" class="h-8 object-contain">
+                </div>
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Tazakka+Pesantren" alt="Pesantren Modern Tazakka" class="h-8 object-contain">
+                </div>
+                <div class="flex items-center space-x-3 px-6 py-3 glass-card rounded-xl grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300">
+                    <img src="https://placehold.co/120x40/111827/d4af37?text=Edutech+Nusantara" alt="Edutech Nusantara" class="h-8 object-contain">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECTION ACHIEVEMENT (Statistik & Angka Kunci) -->
+    <section id="achievement" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-goldPrimary text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-goldPrimary/10 border border-goldPrimary/20">Achievement</span>
+                <h2 class="font-serif-italic text-3xl sm:text-4xl mt-4 text-white">Pencapaian Profesional & Metrik Performa</h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-3">Hasil nyata dari desain strategis yang tidak hanya indah secara estetika, namun juga menghasilkan konversi dan engagement tinggi.</p>
+            </div>
+
+            <!-- Achievement Grid Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Card 1: 4.000+ Project -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-goldPrimary/10 rounded-full blur-2xl group-hover:bg-goldPrimary/20 transition-all"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-goldPrimary/20 flex items-center justify-center text-goldPrimary text-2xl mb-6 shadow-inner">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div class="font-serif-italic text-4xl sm:text-5xl text-white mb-2">4.000+</div>
+                    <h3 class="font-outfit font-bold text-lg text-goldPrimary mb-2">Project Selesai</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Ads Poster, Sosmed Feed & Story, Logo Sekolah, Modul Pembelajaran, Infografis Kurikulum, dll.</p>
+                </div>
+
+                <!-- Card 2: 30+ Brand -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-goldPrimary/10 rounded-full blur-2xl group-hover:bg-goldPrimary/20 transition-all"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-goldPrimary/20 flex items-center justify-center text-goldPrimary text-2xl mb-6 shadow-inner">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <div class="font-serif-italic text-4xl sm:text-5xl text-white mb-2">30+</div>
+                    <h3 class="font-outfit font-bold text-lg text-goldPrimary mb-2">Brand & Mitra Edukasi</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Media Pendidikan, Lembaga Sekolah Islam/Nasional, Universitas, Organisasi Guru, dan Bimbel Terkemuka.</p>
+                </div>
+
+                <!-- Card 3: 750k+ Reach TikTok -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-goldPrimary/10 rounded-full blur-2xl group-hover:bg-goldPrimary/20 transition-all"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-goldPrimary/20 flex items-center justify-center text-goldPrimary text-2xl mb-6 shadow-inner">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <div class="font-serif-italic text-4xl sm:text-5xl text-white mb-2">750K+</div>
+                    <h3 class="font-outfit font-bold text-lg text-goldPrimary mb-2">Reach Organik (TikTok)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Pencapaian jangkauan luar biasa untuk single post konten edukasi visual interaktif di platform TikTok.</p>
+                </div>
+
+                <!-- Card 4: 366k+ Reach Instagram -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-goldPrimary/10 rounded-full blur-2xl group-hover:bg-goldPrimary/20 transition-all"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-goldPrimary/20 flex items-center justify-center text-goldPrimary text-2xl mb-6 shadow-inner">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div class="font-serif-italic text-4xl sm:text-5xl text-white mb-2">366K+</div>
+                    <h3 class="font-outfit font-bold text-lg text-goldPrimary mb-2">Reach Organik (Instagram)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Engagement tinggi melalui single carousel post edukatif yang disimpan & dibagikan ribuan pengguna.</p>
+                </div>
+
+                <!-- Card 5: 6%+ CTR-ALL Meta Ads -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group lg:col-span-2 bg-gradient-to-br from-cardBg via-[#17223b] to-cardBg border-goldPrimary/30">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-goldPrimary/15 rounded-full blur-3xl"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-goldPrimary text-darkBg flex items-center justify-center text-2xl font-bold mb-6 shadow-lg">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div class="font-serif-italic text-4xl sm:text-5xl text-white mb-2">6%+ <span class="text-goldPrimary text-2xl sm:text-3xl font-semibold">CTR-ALL</span></div>
+                            <h3 class="font-outfit font-bold text-lg text-goldLight mb-2">Meta Ads Performance (Umroh & Edukasi)</h3>
+                            <p class="text-gray-300 text-sm leading-relaxed max-w-xl">
+                                Jauh melampaui standar umum industri Umroh/Pendidikan (yang biasanya berkisar 1% - 2%). Visual design teruji mendatangkan klik & lead berbiaya rendah.
+                            </p>
+                        </div>
+                        <div class="glass-panel px-6 py-5 rounded-xl border border-goldPrimary/30 text-center sm:text-right">
+                            <span class="text-xs text-gray-400 block mb-1">Perbandingan Standar</span>
+                            <span class="text-sm font-bold text-gray-400 block line-through">Standar Umum: 1% - 2%</span>
+                            <span class="text-xl font-extrabold text-goldPrimary block mt-1">Hasil Desain Kami: 6%+</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PORTOFOLIO DENGAN 2 TAMPILAN INTERAKTIF (Toggle Switch) -->
+    <section id="portfolio" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-goldPrimary text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-goldPrimary/10 border border-goldPrimary/20">Creative Work’s</span>
+                    <h2 class="font-serif-italic text-3xl sm:text-4xl mt-3 text-white">Portofolio Profesional</h2>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="filter-container" class="flex flex-wrap items-center justify-center gap-2 mb-10">
+                <button onclick="filterPortfolio('all')" class="portfolio-filter-btn px-4 py-2 rounded-xl text-xs font-medium transition-all bg-goldPrimary text-darkBg font-bold">Semua Karya</button>
+                <button onclick="filterPortfolio('Ads')" class="portfolio-filter-btn px-4 py-2 rounded-xl text-xs font-medium transition-all glass-card text-gray-300 hover:text-white">Ads Poster</button>
+                <button onclick="filterPortfolio('Branding')" class="portfolio-filter-btn px-4 py-2 rounded-xl text-xs font-medium transition-all glass-card text-gray-300 hover:text-white">Branding & Logo</button>
+                <button onclick="filterPortfolio('Social Media')" class="portfolio-filter-btn px-4 py-2 rounded-xl text-xs font-medium transition-all glass-card text-gray-300 hover:text-white">Social Media</button>
+                <button onclick="filterPortfolio('Edu-Kit')" class="portfolio-filter-btn px-4 py-2 rounded-xl text-xs font-medium transition-all glass-card text-gray-300 hover:text-white">Edu-Kit & Modul</button>
+            </div>
+
+            <!-- PORTFOLIO CONTAINER -->
+            <div id="portfolio-dynamic-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Item 1 -->
+                <div class="portfolio-item glass-card rounded-2xl overflow-hidden group relative h-80 cursor-pointer" data-category="Ads" onclick="openProjectModal('Campaign PPDB Interaktif 2026', 'Ads Poster', 'Poster iklan pendaftaran siswa baru dengan pendekatan psikologi warna modern yang menghasilkan konversi tinggi dan CTR 6.2% di Meta Ads.')">
+                    <img src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=800&q=80" alt="Poster PPDB" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-goldPrimary text-[10px] font-bold uppercase tracking-widest mb-1">Ads Poster</span>
+                        <h3 class="font-outfit font-bold text-lg text-white mb-1">Campaign PPDB Interaktif 2026</h3>
+                        <p class="text-gray-300 text-xs">Klik untuk melihat detail proyek lengkap.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item glass-card rounded-2xl overflow-hidden group relative h-80 cursor-pointer" data-category="Branding" onclick="openProjectModal('Visual Identity Kampus IT', 'Branding & Logo', 'Pembuatan logo minimalis futuristik lengkap dengan brand guideline untuk menaikkan citra prestige kampus.')">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80" alt="Brand Identity" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-goldPrimary text-[10px] font-bold uppercase tracking-widest mb-1">Branding & Logo</span>
+                        <h3 class="font-outfit font-bold text-lg text-white mb-1">Visual Identity Kampus IT</h3>
+                        <p class="text-gray-300 text-xs">Klik untuk melihat detail proyek lengkap.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item glass-card rounded-2xl overflow-hidden group relative h-80 cursor-pointer" data-category="Social Media" onclick="openProjectModal('Carousel Edukasi Sains 10 Slides', 'Social Media', 'Desain carousel edukatif dengan teknik visual storytelling yang terbukti mendulang save & share masif.')">
+                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80" alt="Social Media Carousel" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-goldPrimary text-[10px] font-bold uppercase tracking-widest mb-1">Social Media</span>
+                        <h3 class="font-outfit font-bold text-lg text-white mb-1">Carousel Edukasi Sains 10 Slides</h3>
+                        <p class="text-gray-300 text-xs">Klik untuk melihat detail proyek lengkap.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="portfolio-item glass-card rounded-2xl overflow-hidden group relative h-80 cursor-pointer" data-category="Edu-Kit" onclick="openProjectModal('Modul Pembelajaran Interaktif SD', 'Edu-Kit & Modul', 'Desain buku dan lembar kerja siswa (LKS) dengan ilustrasi kustom yang menyenangkan proses belajar.')">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="Edu-Kit Modul" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-goldPrimary text-[10px] font-bold uppercase tracking-widest mb-1">Edu-Kit & Modul</span>
+                        <h3 class="font-outfit font-bold text-lg text-white mb-1">Modul Pembelajaran Interaktif SD</h3>
+                        <p class="text-gray-300 text-xs">Klik untuk melihat detail proyek lengkap.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="portfolio-item glass-card rounded-2xl overflow-hidden group relative h-80 cursor-pointer" data-category="Ads" onclick="openProjectModal('Campaign Umroh Edukasi & Travel', 'Ads Poster', 'Banner iklan travel umroh eksklusif dengan sentuhan marmer dan emas yang mencatatkan CTR rekor 6.8%.')">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Umroh Ads" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-goldPrimary text-[10px] font-bold uppercase tracking-widest mb-1">Ads Poster</span>
+                        <h3 class="font-outfit font-bold text-lg text-white mb-1">Campaign Umroh Edukasi & Travel</h3>
+                        <p class="text-gray-300 text-xs">Klik untuk melihat detail proyek lengkap.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="portfolio-item glass-card rounded-2xl overflow-hidden group relative h-80 cursor-pointer" data-category="Branding" onclick="openProjectModal('Re-Branding Bimbel Prestasi', 'Branding & Logo', 'Re-branding menyeluruh mencakup logo, seragam, modul, hingga signage gedung.')">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Bimbel Branding" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-goldPrimary text-[10px] font-bold uppercase tracking-widest mb-1">Branding & Logo</span>
+                        <h3 class="font-outfit font-bold text-lg text-white mb-1">Re-Branding Bimbel Prestasi</h3>
+                        <p class="text-gray-300 text-xs">Klik untuk melihat detail proyek lengkap.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. TOKO MINI (Mini Store) -->
+    <section id="store" class="py-24 bg-gradient-to-b from-darkBg via-[#0d1322] to-darkBg border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-goldPrimary text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-goldPrimary/10 border border-goldPrimary/20">Toko Mini</span>
+                <h2 class="font-serif-italic text-3xl sm:text-4xl mt-3 text-white">Toko Mini Aset & Template Edukasi</h2>
+                <p class="text-gray-400 text-sm mt-2">Dapatkan template desain siap pakai buatan profesional untuk mempercepat publikasi lembaga pendidikan Anda.</p>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Product 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-gray-800">
+                            <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80" alt="Template Carousel" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-3 right-3 bg-darkBg/90 px-3 py-1 rounded-full text-goldPrimary text-xs font-bold border border-goldPrimary/30">
+                                Rp 149.000
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[10px] uppercase tracking-widest text-goldPrimary font-bold block mb-1">Canva & PSD Template</span>
+                            <h3 class="font-outfit font-bold text-lg text-white mb-2">Paket 50+ Carousel Edukasi Premium</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed">Template carousel siap edit untuk sekolah, bimbel, dan konten kreator edukasi dengan estetika tinggi.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="buyProduct('Paket 50+ Carousel Edukasi Premium', '149000')" class="w-full py-3 rounded-xl bg-gold-gradient text-darkBg font-outfit font-bold text-sm hover:opacity-90 transition-all shadow-lg flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Beli Sekarang</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group border-goldPrimary/40">
+                    <div class="absolute top-3 left-3 z-10 bg-goldPrimary text-darkBg text-[10px] font-extrabold uppercase px-3 py-1 rounded-full shadow-lg">
+                        Best Seller
+                    </div>
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-gray-800">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Kit PPDB" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-3 right-3 bg-darkBg/90 px-3 py-1 rounded-full text-goldPrimary text-xs font-bold border border-goldPrimary/30">
+                                Rp 299.000
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[10px] uppercase tracking-widest text-goldPrimary font-bold block mb-1">Complete Kit</span>
+                            <h3 class="font-outfit font-bold text-lg text-white mb-2">Ultimate PPDB Marketing Kit 2026</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed">Bundle komplit banner, baliho, pamflet, video teaser, dan social media ads siap pakai untuk PPDB sekolah.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="buyProduct('Ultimate PPDB Marketing Kit 2026', '299000')" class="w-full py-3 rounded-xl bg-gold-gradient text-darkBg font-outfit font-bold text-sm hover:opacity-90 transition-all shadow-lg flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Beli Sekarang</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-gray-800">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="Modul Layout" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-3 right-3 bg-darkBg/90 px-3 py-1 rounded-full text-goldPrimary text-xs font-bold border border-goldPrimary/30">
+                                Rp 199.000
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[10px] uppercase tracking-widest text-goldPrimary font-bold block mb-1">InDesign & PDF</span>
+                            <h3 class="font-outfit font-bold text-lg text-white mb-2">Modul & LKS Layout Template</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed">Template grid layout buku pelajaran dan lembar kerja siswa profesional siap cetak.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="buyProduct('Modul & LKS Layout Template', '199000')" class="w-full py-3 rounded-xl bg-gold-gradient text-darkBg font-outfit font-bold text-sm hover:opacity-90 transition-all shadow-lg flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>Beli Sekarang</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CLOSING / CALL TO ACTION (CTA) & FOOTER -->
+    <section id="contact" class="py-28 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-darkBg via-[#10192e] to-darkBg pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-goldPrimary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="glass-panel p-10 sm:p-16 rounded-3xl border border-goldPrimary/30 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-48 h-48 bg-goldPrimary/20 rounded-full blur-3xl"></div>
+
+                <span class="text-goldPrimary text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full bg-goldPrimary/10 border border-goldPrimary/30 inline-block mb-4">Mari Berkolaborasi</span>
+                
+                <h2 class="font-serif-italic text-3xl sm:text-5xl text-white mb-6 tracking-tight">
+                    Siap Tingkatkan Prestise & Pendaftaran Lembaga Anda?
+                </h2>
+
+                <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Diskusikan kebutuhan visual branding, kampanye PPDB, atau desain edukasi Anda bersama Rizky Nuriman sekarang juga. Konsultasi awal gratis!
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Arya,%20saya%20tertarik%20untuk%20berkolaborasi%20mengenai%20desain%20grafis%20pendidikan." target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold-gradient text-darkBg font-outfit font-bold text-base hover:opacity-95 transition-all shadow-xl shadow-goldPrimary/30 flex items-center justify-center space-x-3">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp Langsung</span>
+                    </a>
+                    <a href="mailto:arya.eduvisual@gmail.com" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-white font-outfit font-semibold text-base hover:border-goldPrimary/50 transition-all flex items-center justify-center space-x-3">
+                        <i class="fa-regular fa-envelope text-goldPrimary text-lg"></i>
+                        <span>Kirim Email</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#070a12] border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-goldPrimary to-goldDark flex items-center justify-center text-darkBg font-outfit font-bold text-sm">
+                    RN
+                </div>
+                <span class="font-outfit font-bold tracking-wider text-white">RIZKY NURIMAN STUDIO</span>
+            </div>
+
+            <p class="text-xs text-gray-400">
+                &copy; 2026 Rizky Nuriman. All Rights Reserved.
+            </p>
+
+            <div class="flex items-center space-x-4 text-gray-400 text-lg">
+                <a href="#" class="hover:text-goldPrimary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-goldPrimary transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#" class="hover:text-goldPrimary transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-goldPrimary transition-colors"><i class="fa-brands fa-behance"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-panel max-w-lg w-full p-8 rounded-3xl border border-goldPrimary/40 relative shadow-2xl">
+            <button onclick="closeProjectModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-category" class="text-xs font-bold text-goldPrimary uppercase tracking-widest px-3 py-1 rounded-full bg-goldPrimary/10 border border-goldPrimary/20 inline-block mb-3">Kategori</span>
+            <h3 id="modal-title" class="font-outfit font-bold text-2xl text-white mb-3">Judul Proyek</h3>
+            <p id="modal-desc" class="text-gray-300 text-sm leading-relaxed mb-6">Deskripsi lengkap proyek...</p>
+            <div class="flex justify-end">
+                <button onclick="closeProjectModal()" class="px-6 py-2.5 rounded-xl bg-gold-gradient text-darkBg font-outfit font-bold text-sm">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Portfolio Category Filter
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const buttons = document.querySelectorAll('.portfolio-filter-btn');
+
+            buttons.forEach(btn => {
+                btn.className = "portfolio-filter-btn px-4 py-2 rounded-xl text-xs font-medium transition-all glass-card text-gray-300 hover:text-white";
+                if(btn.textContent.includes(category === 'all' ? 'Semua' : category)) {
+                    btn.className = "portfolio-filter-btn px-4 py-2 rounded-xl text-xs font-medium transition-all bg-goldPrimary text-darkBg font-bold";
+                }
+            });
+
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Project Modal
+        function openProjectModal(title, category, desc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-category').innerText = category;
+            document.getElementById('modal-desc').innerText = desc;
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Toast Notification Function (Replaces alert)
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // Buy Product simulation
+        function buyProduct(productName, price) {
+            showToast("Pesanan Diproses", `Mengarahkan ke WhatsApp untuk pembelian: ${productName} (Rp ${parseInt(price).toLocaleString('id-ID')})`);
+            setTimeout(() => {
+                window.open(`https://wa.me/6281234567890?text=Halo%20Arya,%20saya%20ingin%20membeli%20produk%20digital:%20${encodeURIComponent(productName)}`, '_blank');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
