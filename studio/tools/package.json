@@ -1,0 +1,10 @@
+{
+  "name": "rizky-studio-tools",
+  "private": true,
+  "type": "module",
+  "description": "Alat render konten Rizky Studio: JSON + brand kit -> HTML -> PNG",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node build.mjs"
+  }
+}
