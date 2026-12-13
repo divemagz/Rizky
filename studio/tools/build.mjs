@@ -40,7 +40,7 @@ async function main() {
     }
   }
   const type = content.type ?? 'carousel';
-  const outDir = a.out ?? join(STUDIO, 'output', slug, basename(file, '.json'));
+  const outDir = a.out ?? join(STUDIO, 'output', slug, basename(dirname(resolve(file))), basename(file, '.json'));
   const html = buildHtml(content, brand);
   const { files, overflow } = await renderHtml(html, outDir, SIZES[type]);
   files.forEach((f) => console.log(f));

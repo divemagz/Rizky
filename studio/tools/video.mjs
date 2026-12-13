@@ -37,7 +37,7 @@ async function main() {
   if (!slug) throw new Error('Sebutkan brand: --brand <slug> atau field "brand" di JSON.');
   const brand = loadBrand(slug);
   const name = basename(file, '.json');
-  const proj = resolve(a.out ?? join(STUDIO, 'output', slug, `${name}-video`));
+  const proj = resolve(a.out ?? join(STUDIO, 'output', slug, basename(dirname(resolve(file))), `${name}-project`));
   mkdirSync(join(proj, 'assets', 'fonts'), { recursive: true });
 
   // Aset lokal: GSAP, font, gambar (disalin ke assets/ — HyperFrames tidak boleh fetch jaringan)

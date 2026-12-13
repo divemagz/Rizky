@@ -4,7 +4,7 @@
 - Nama: [ISI]
 - Jenis usaha: [ISI: travel umroh & haji khusus / wisata halal / sekolah / bimbel]
 - Kota & area layanan: [ISI]
-- Izin: [ISI: nomor PPIU/PIHK + tautan cek di Kemenag]  ← WAJIB untuk iklan umroh/haji
+- Izin: [ISI: nomor PPIU/PIHK — cek status aktif di aplikasi Satu Haji (Kemenhaj)]  ← WAJIB untuk iklan umroh/haji
 - Akun: IG [ISI] · TikTok [ISI] · Web [ISI] · WA [ISI]
 
 ## Audiens

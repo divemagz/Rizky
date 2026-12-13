@@ -10,9 +10,12 @@ Dipegang oleh semua agen. `qa-halal` memeriksa setiap konten dengan daftar ini.
 - Foto/video harus mewakili layanan sebenarnya (tidak memakai foto hotel lain seolah milik paket).
 
 ## 2. Legalitas travel ibadah
-- Iklan umroh wajib dari travel ber-izin **PPIU**; haji khusus wajib **PIHK** (Kemenag).
+- Iklan umroh wajib dari travel ber-izin **PPIU**; haji khusus wajib **PIHK**. Sejak 8 September 2025 izin
+  dikelola **Kementerian Haji dan Umrah (Kemenhaj)** — dulu Kemenag. Cek di aplikasi **Satu Haji**
+  (dulu "Umrah Cerdas") atau haji.go.id; pastikan statusnya **aktif**.
   Cantumkan nomor izin di konten promosi. Travel tanpa izin → tolak proyeknya dengan sopan.
-- Ajak jamaah mengecek legalitas (konten "5 pasti umrah" / cek izin di kanal resmi Kemenag).
+- Ajak jamaah mengecek legalitas (konten "5 Pasti Umrah" / cek izin di Satu Haji).
+- Rekening pembayaran harus atas nama PT travel yang tercantum di izin, bukan rekening pribadi.
 
 ## 3. Akad & keuangan
 - Jangan mempromosikan cicilan/pembiayaan berbunga (riba), paylater berbunga, atau "dana talangan" berbunga.
