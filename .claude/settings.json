@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR/studio/tools\" && npm install --no-audit --no-fund --silent >/dev/null 2>&1; echo 'Rizky Studio siap: ketik /produksi, /jualan, atau /ide-mingguan'"
+          }
+        ]
+      }
+    ]
+  }
+}
