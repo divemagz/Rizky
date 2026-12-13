@@ -1,0 +1,13 @@
+{
+  "brand": "contoh-travel-umroh",
+  "type": "carousel",
+  "slides": [
+    { "layout": "cover", "kicker": "Sebelum transfer DP", "title": "Cek **5 Pasti** Ini Sebelum Daftar Umroh", "body": "Biar ibadah tenang, uang pun aman." },
+    { "layout": "points", "kicker": "Pasti #1", "title": "Travelnya berizin resmi", "points": ["Buka aplikasi **Satu Haji** (Kemenhaj)", "Layanan → Penyelenggara Umrah **(PPIU)**", "Cari nama travel, cocokkan nama PT & alamat"] },
+    { "layout": "text", "kicker": "Penting", "title": "Pastikan statusnya **aktif**", "body": "Logo di brosur belum tentu berarti izinnya masih berlaku. Cek statusnya langsung di aplikasi, jangan hanya percaya gambar." },
+    { "layout": "points", "kicker": "Pasti #2–#5", "title": "Minta semuanya tertulis", "points": ["**Jadwal** & itinerary", "**Penerbangan**: maskapai & rute", "**Hotel** Makkah–Madinah: nama & kelas", "**Visa** umroh resmi"] },
+    { "layout": "text", "kicker": "Waspada", "title": "Harga terlalu murah? Tanya dulu", "body": "Bandingkan dengan beberapa travel resmi. Kalau jauh di bawah pasaran, tanyakan: biayanya ditutup dari mana?" },
+    { "layout": "text", "kicker": "Saat membayar", "title": "Transfer hanya ke rekening **atas nama PT**", "body": "Bukan rekening pribadi. Minta kuitansi dan perjanjian tertulis." },
+    { "layout": "cta", "kicker": "Konsultasi gratis", "title": "Masih ragu? Tanya dulu, tanpa paksaan", "body": "Kami jelaskan cara mengecek legalitas travel mana pun, termasuk kami.", "cta": "Chat WhatsApp" }
+  ]
+}

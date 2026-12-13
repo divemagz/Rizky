@@ -1,0 +1,24 @@
+{
+  "slug": "nama-klien",
+  "name": "Nama Klien",
+  "handle": "@akunklien",
+  "tagline": "Tagline singkat klien",
+  "logoText": "NK",
+  "colors": {
+    "bg": "#0b1a14",
+    "surface": "#12261d",
+    "primary": "#d4af37",
+    "accent": "#f3e5ab",
+    "text": "#ffffff",
+    "muted": "#b9c4bf"
+  },
+  "fonts": {
+    "heading": "Plus Jakarta Sans",
+    "body": "Plus Jakarta Sans",
+    "arabic": "Noto Naskh Arabic"
+  },
+  "contact": { "wa": "08xx-xxxx-xxxx", "web": "", "ig": "@akunklien" },
+  "legal": "Izin PPIU No. ... (WAJIB diisi untuk iklan umroh/haji)",
+  "music": "tanpa-musik",
+  "style": "elegan-gelap"
+}

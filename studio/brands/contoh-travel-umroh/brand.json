@@ -1,0 +1,24 @@
+{
+  "slug": "contoh-travel-umroh",
+  "name": "Amanah Haramain Tour (CONTOH)",
+  "handle": "@amanahharamain.contoh",
+  "tagline": "Ibadah tenang, layanan amanah",
+  "logoText": "AH",
+  "colors": {
+    "bg": "#0a1f1a",
+    "surface": "#123128",
+    "primary": "#d4af37",
+    "accent": "#f3e5ab",
+    "text": "#ffffff",
+    "muted": "#c2d1cb"
+  },
+  "fonts": {
+    "heading": "Plus Jakarta Sans",
+    "body": "Plus Jakarta Sans",
+    "arabic": "Noto Naskh Arabic"
+  },
+  "contact": { "wa": "0812-0000-0000", "web": "amanahharamain.contoh", "ig": "@amanahharamain.contoh" },
+  "legal": "CONTOH — Izin PPIU No. 000/2026 (ganti dengan nomor izin asli klien)",
+  "music": "tanpa-musik",
+  "style": "elegan-gelap"
+}

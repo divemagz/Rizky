@@ -1,0 +1,10 @@
+{
+  "brand": "contoh-travel-umroh",
+  "scenes": [
+    { "layout": "cover", "kicker": "لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ", "title": "Mau umroh? Cek ini dulu sebelum transfer", "duration": 3.5 },
+    { "layout": "points", "title": "**5 Pasti** Umrah", "points": ["Travel berizin", "Jadwal jelas", "Penerbangan pasti", "Hotel jelas", "Visa resmi"], "duration": 5 },
+    { "layout": "text", "title": "Cek izin di aplikasi **Satu Haji**", "body": "Layanan → Penyelenggara Umrah (PPIU) → pastikan status aktif", "duration": 4.5 },
+    { "layout": "text", "title": "Transfer hanya ke rekening **atas nama PT**", "body": "Bukan rekening pribadi.", "duration": 3.5 },
+    { "layout": "cta", "title": "Masih ragu? Konsultasi gratis", "cta": "Chat WhatsApp", "duration": 4 }
+  ]
+}
