@@ -6,5 +6,8 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "build": "node build.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0"
   }
 }
